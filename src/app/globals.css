@@ -1,26 +1,63 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --bg-sidebar: #ffffff;
+  --bg-page: #f5f7f6;
+  --bg-surface: #ffffff;
+  --bg-raised: #eef2f0;
+  --text-primary: #111b18;
+  --text-secondary: #43534d;
+  --text-muted: #667770;
+  --border-hairline: rgba(17, 27, 24, 0.08);
+  --border-control: rgba(17, 27, 24, 0.16);
+  --accent: #0f766e;
+  --accent-hover: #0d645d;
+  --accent-text: #0f766e;
+}
+
+html.dark {
+  color-scheme: dark;
+  --bg-sidebar: #0d1211;
+  --bg-page: #111716;
+  --bg-surface: #171f1d;
+  --bg-raised: #202a27;
+  --text-primary: #ecf2f0;
+  --text-secondary: #a5b4af;
+  --text-muted: #7e8f8a;
+  --border-hairline: rgba(236, 242, 240, 0.09);
+  --border-control: rgba(236, 242, 240, 0.16);
+  --accent: #0f766e;
+  --accent-hover: #118a80;
+  --accent-text: #2dd4bf;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-background: var(--bg-page);
+  --color-foreground: var(--text-primary);
+  --color-sidebar: var(--bg-sidebar);
+  --color-page: var(--bg-page);
+  --color-surface: var(--bg-surface);
+  --color-raised: var(--bg-raised);
+  --color-ink: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-hairline: var(--border-hairline);
+  --color-control: var(--border-control);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-text: var(--accent-text);
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Bengali", "SolaimanLipi", "Kalpurush", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg-page);
+  color: var(--text-primary);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
