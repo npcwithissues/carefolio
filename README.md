@@ -39,7 +39,3 @@ Connected patient medical records and 10-second clinical triage for safer clinic
    npm test && npm run build
    npm run dev
    ```
-
-## Deploying to Netlify
-
-`netlify.toml` is preconfigured for Next.js SSR (`@netlify/plugin-nextjs`). Connect this repository in Netlify, add the environment variables from `.env.example`, and deploy.
